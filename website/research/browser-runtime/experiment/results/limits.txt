@@ -1,0 +1,21 @@
+## probe: oom
+alloc 4.8 GB list : {"ms":1,"heapMB":36,"ok":false,"kind":"python","name":"MemoryError","text":"MemoryError"}
+next small program: {"ms":0,"heapMB":36,"ok":true}
+real 1.65
+user 2.63
+sys 0.09
+## probe: growth
+runaway loop, rss growth over base (s, MB): [[1,0],[2,0],[3,0],[4,1],[5,2],[6,2],[7,2],[8,2],[9,2],[10,2],[11,2],[12,2]]
+worker.terminate() took 8 ms
+real 13.67
+user 14.34
+sys 0.16
+## probe: highwater
+start heap 36 MB; rss 213 MB
+alloc 1.2 GB list : {"ms":48638,"heapMB":2311,"ok":true}
+rss after         : 2429 MB
+next small program: {"ms":2,"heapMB":2311,"ok":true}
+heap never shrinks? heap now 2311 MB, rss 2429 MB
+real 51.18
+user 48.20
+sys 1.42

@@ -1,0 +1,20 @@
+// Control flow and arithmetic
+total = 0
+for i in [1, 2, 3, 4, 5, 6]:
+    if i > 3:
+        total = total + i * 2
+    else:
+        total = total - 1
+println("total:", total)
+println(7 / 2, 10 / 5, 2 + 3 * 4 - 1, (2 + 3) * 4)
+count = 0
+for a in [1, 2, 3]:
+    for b in [10, 20]:
+        if a * b > 30:
+            count = count + 1
+println(count)
+flag = true
+if flag == true:
+    println("flag")
+if 1 != 2:
+    println("neq")

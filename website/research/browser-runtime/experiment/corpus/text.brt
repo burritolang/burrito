@@ -1,0 +1,8 @@
+// Text builtins (implemented ones)
+println(split("a,b;c", [",", ";"]))
+println(split("one two three", " "))
+println(count("banana", "a"))
+println(find("banana", "an"))
+println(slice("burrito", 3))
+println(length("hello"), length(""))
+println(items("ab"))

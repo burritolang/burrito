@@ -1,0 +1,7 @@
+// Builtins that are registered but not implemented yet (they return None)
+println(upper("burrito"))
+println(lower("BURRITO"))
+println(trim("  hi  "))
+println(join(["a", "b"], "-"))
+println(startswith("burrito", "bur"))
+println(words("a b c"))

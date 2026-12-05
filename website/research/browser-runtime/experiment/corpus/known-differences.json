@@ -1,0 +1,3 @@
+{
+ "unicode_length": "Line 4 of the output (the Devanagari cluster 'क्षि'): Pyodide 314.0.8 counts 1 grapheme, Burrito's own environment counts 2 (grapheme_probe shows the same split for 'क्ष'). Burrito's length() segments with the regex package's \\X, so the answer follows the installed regex and Unicode data. The two environments differ in all of them (Pyodide: Python 3.14.2, regex 2026.3.32, Unicode 16.0; local: Python 3.15.2, regex 2026.11.7, Unicode 17.0); which of those causes the difference was not isolated. Documented, deliberately not worked around."
+}

@@ -1,0 +1,47 @@
+a = []
+b = [1, 2]
+
+if a:
+    println("FAIL 1")
+else:
+    println("PASS 1")
+
+if b:
+    println("PASS 2")
+else:
+    println("FAIL 2")
+
+if shallowcopy(a):
+    println("FAIL 3")
+else:
+    println("PASS 3")
+
+if shallowcopy(b):
+    println("PASS 4")
+else:
+    println("FAIL 4")
+
+if true:
+    println("PASS 5")
+else:
+    println("FAIL 5")
+
+if false:
+    println("FAIL 6")
+else:
+    println("PASS 6")
+
+if 0:
+    println("FAIL 7")
+else:
+    println("PASS 7")
+
+if 1:
+    println("PASS 8")
+else:
+    println("FAIL 8")
+
+if shallowcopy(b) == b:
+    println("PASS 9")
+else:
+    println("FAIL 9")

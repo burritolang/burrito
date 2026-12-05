@@ -1,0 +1,9 @@
+{
+ "python": "3.15.2",
+ "medianMs": {
+  "perf_loops": 328.2,
+  "flood_output": 294.5,
+  "perf_small": 0.0,
+  "project_main": 0.4
+ }
+}

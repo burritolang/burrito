@@ -1,0 +1,17 @@
+// Quantified comparisons
+prices = [12, 5, 3, 9, 6]
+budget = 30
+if any(prices) > 10:
+    println("any > 10")
+if all(prices) <= 15:
+    println("all <= 15")
+if all(prices) > 10:
+    println("FAIL all > 10")
+else:
+    println("not all > 10")
+if any(prices) == all([5, 5]):
+    println("any == all")
+if all(prices) < budget:
+    println("under budget")
+if any(1, 2, 3) == 2:
+    println("variadic any")

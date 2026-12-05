@@ -1,0 +1,4 @@
+# Native Burrito interpreter (see README.md). Python 3.12 or newer.
+# Pinned to the version the interpreter was developed and tested with.
+# The browser playground uses its own, separately pinned runtime (website/).
+regex==2026.11.7

@@ -1,0 +1,23 @@
+// Collections
+xs = [3, 1, 2]
+push(xs, 4, 5)
+println(xs)
+println(length(xs))
+println(isempty([]))
+println(isempty(xs))
+println(contains(xs, 4))
+println(contains(xs, [1, 2]))
+insert(xs, 1, 99)
+println(xs)
+println(items(["a", "b"]))
+ys = shallowcopy(xs)
+push(ys, 0)
+println(xs == ys)
+println(length(xs), length(ys))
+println(pop(xs))
+println(xs)
+for pair in enumerate(["x", "y"]):
+    println(pair)
+nested = [[1, 2], [3, [4, 5]]]
+println(nested)
+println(nested == [[1, 2], [3, [4, 5]]])

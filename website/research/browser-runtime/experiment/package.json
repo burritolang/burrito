@@ -1,0 +1,10 @@
+{
+  "name": "burrito-browser-runtime-experiment",
+  "private": true,
+  "type": "module",
+  "description": "Disposable experiment: run the unmodified Burrito interpreter in a browser with Pyodide (see ../REPORT.md)",
+  "engines": {"node": ">=22"},
+  "dependencies": {
+    "pyodide": "314.0.8"
+  }
+}

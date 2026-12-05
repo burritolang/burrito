@@ -1,0 +1,2 @@
+greeting = "🌯 hi"
+x = greeting $ 1

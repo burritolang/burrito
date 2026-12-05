@@ -1,0 +1,4 @@
+lines = input("multiple", "all", "list")
+println(length(lines))
+for line in lines:
+    println(upper(line))

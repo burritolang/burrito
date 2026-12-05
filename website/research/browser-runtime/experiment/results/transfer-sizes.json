@@ -1,0 +1,69 @@
+{
+ "files": [
+  {
+   "file": "pyodide/pyodide.mjs",
+   "rawBytes": 17758,
+   "gzipBytes": 7078,
+   "brotliBytes": 6389
+  },
+  {
+   "file": "pyodide/pyodide.asm.mjs",
+   "rawBytes": 1250259,
+   "gzipBytes": 259953,
+   "brotliBytes": 207278
+  },
+  {
+   "file": "pyodide/pyodide.asm.wasm",
+   "rawBytes": 9597892,
+   "gzipBytes": 3528872,
+   "brotliBytes": 2739076
+  },
+  {
+   "file": "pyodide/python_stdlib.zip",
+   "rawBytes": 2545550,
+   "gzipBytes": 2503087,
+   "brotliBytes": 2487047
+  },
+  {
+   "file": "pyodide/pyodide-lock.json",
+   "rawBytes": 119077,
+   "gzipBytes": 26335,
+   "brotliBytes": 21689
+  },
+  {
+   "file": "pyodide/regex-2026.3.32-cp314-cp314-pyemscripten_2026_0_wasm32.whl",
+   "rawBytes": 203281,
+   "gzipBytes": 202703,
+   "brotliBytes": 203286
+  },
+  {
+   "file": "burrito-src.zip",
+   "rawBytes": 25999,
+   "gzipBytes": 24352,
+   "brotliBytes": 24035
+  },
+  {
+   "file": "burrito_runner.py",
+   "rawBytes": 2875,
+   "gzipBytes": 1177,
+   "brotliBytes": 1003
+  },
+  {
+   "file": "worker.js",
+   "rawBytes": 2733,
+   "gzipBytes": 1157,
+   "brotliBytes": 1034
+  },
+  {
+   "file": "client.js",
+   "rawBytes": 3408,
+   "gzipBytes": 1330,
+   "brotliBytes": 1172
+  }
+ ],
+ "totalBytes": {
+  "raw": 13768832,
+  "gzip": 6556044,
+  "brotli": 5692009
+ }
+}

@@ -1,0 +1,12 @@
+# Pyodide (Node) nesting depth:
+100 ok  
+400 python RecursionError RecursionError: maximum recursion depth exceeded
+1000 python RecursionError RecursionError: maximum recursion depth exceeded
+3000 python RecursionError RecursionError: maximum recursion depth exceeded
+recursion limit in Pyodide: 1000
+# native:
+1
+100 ok  
+400 python RecursionError RecursionError: maximum recursion depth exceeded
+1000 python RecursionError RecursionError: maximum recursion depth exceeded
+3000 python RecursionError RecursionError: maximum recursion depth exceeded

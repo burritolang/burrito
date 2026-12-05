@@ -1,0 +1,26 @@
+@top Program { item* }
+
+item { Comment | String | Number | kw | bool | CallName | Identifier | Operator | Bracket | Punct }
+
+kw { @specialize[@name=Keyword]<Identifier, "if"> | @specialize[@name=Keyword]<Identifier, "else"> | @specialize[@name=Keyword]<Identifier, "while"> | @specialize[@name=Keyword]<Identifier, "for"> | @specialize[@name=Keyword]<Identifier, "in"> | @specialize[@name=Keyword]<Identifier, "lambda"> | @specialize[@name=Keyword]<Identifier, "return"> }
+bool { @specialize[@name=Bool]<Identifier, "true"> | @specialize[@name=Bool]<Identifier, "false"> }
+
+@skip { space | newline }
+
+@external tokens callTokens from "./call-tokens.js" { CallName }
+
+@tokens {
+  space   { $[ \t\f\r]+ }
+  newline { "\n" }
+  Comment { "//" ![\n]* }
+  String  { '"' ![\n"]* '"'? | "'" ![\n']* "'"? }
+  Number  { $[0-9]+ }
+  // Lezer has no Unicode property classes: approximate "letters/digits/_" as "anything but ASCII punctuation/space".
+  idChar  { ![ \t\r\n\f"'+\-*/=<>!(){}\[\],:;%#$&@\\^`|~?.] }
+  Identifier { idChar+ }
+  Operator { "==" | "!=" | "<=" | ">=" | $[+\-*/=<>] }
+  Bracket  { $[()\[\]{}] }
+  Punct    { $[,:] }
+  @precedence { Comment, Operator, Identifier }
+  @precedence { Number, Identifier }
+}

@@ -1,0 +1,38 @@
+// Burrito Grocery Assistant
+
+budget = 30
+
+items = ["chicken", "potatoes", "onions", "oil", "milk"]
+prices = [12, 5, 3, 9, 6]
+
+essentials = ["chicken", "potatoes", "onions"]
+
+// 1. Check whether the basket is empty
+if isempty(items):
+    println("Your basket is empty.")
+
+// 2. Check whether all essential ingredients are included
+if contains(items, essentials):
+    println("All essential ingredients are included.")
+
+// 3. Check for expensive items
+if any(prices) > 10:
+    println("Some items cost more than $10.")
+
+// 4. Check whether every item is reasonably priced
+if all(prices) <= 15:
+    println("Every item costs $15 or less.")
+
+// 5. Calculate the total
+total = 0
+
+for price in prices:
+    total = total + price
+
+println("Total:", total)
+
+// 6. Check the budget
+if total > budget:
+    println("Over budget!")
+// else:
+//    println("Within budget!")

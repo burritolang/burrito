@@ -1,0 +1,5 @@
+println(find("héllo wörld", "ö"))
+println(count("🌯🌯 burrito 🌯", "🌯"))
+println(split("a🌯b🌯c", "🌯"))
+println(split("一,二;三", [",", ";"]))
+println(count("ééé", "é"))

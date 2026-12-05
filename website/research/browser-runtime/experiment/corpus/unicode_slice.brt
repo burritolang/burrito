@@ -1,0 +1,2 @@
+s = "a👨‍👩‍👧‍👦bc"
+println(slice(s, 1, 2))

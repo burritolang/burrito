@@ -1,0 +1,45 @@
+{
+  "name": "burrito-language",
+  "displayName": "Burrito Language",
+  "description": "Syntax highlighting support for the Burrito programming language.",
+  "version": "0.0.1",
+  "publisher": "burritolang",
+  "license": "MIT",
+  "homepage": "https://burritolang.org",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/burritolang/burrito.git",
+    "directory": "editor/vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/burritolang/burrito/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "burrito",
+        "aliases": [
+          "Burrito",
+          "burrito"
+        ],
+        "extensions": [
+          ".brt"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "burrito",
+        "scopeName": "source.burrito",
+        "path": "./syntaxes/burrito.tmLanguage.json"
+      }
+    ]
+  }
+}

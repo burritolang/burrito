@@ -1,0 +1,1 @@
+import {EditorView, proSetup} from "../src/pro-setup.js"; import {burritoStream} from "../src/burrito-stream.js"; import {oneDark} from "@codemirror/theme-one-dark"; new EditorView({parent: document.body, doc: "hello", extensions: [proSetup, burritoStream(), oneDark]})

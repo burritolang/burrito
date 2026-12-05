@@ -1,0 +1,373 @@
+{
+ "note": "Measurement record written by tools/node_compat.mjs --record. Times are milliseconds on the machine below (Node, one process, Pyodide in-process).",
+ "recordedOn": "2026-12-04",
+ "environment": {
+  "node": "v26.14.0",
+  "platform": "darwin arm64",
+  "cpus": 10,
+  "pyodidePython": "3.14.2",
+  "pyodideRegex": "2026.3.32"
+ },
+ "coldStartMs": {
+  "importJsMs": 2.3,
+  "loadPyodideMs": 1160.1,
+  "loadRegexMs": 85.5,
+  "unpackMs": 3.8,
+  "importBurritoMs": 75.5,
+  "coldTotalMs": 1327.2,
+  "heapMB": 36
+ },
+ "summary": {
+  "programs": 38,
+  "identical": 37,
+  "knownDifferences": [
+   "unicode_length"
+  ],
+  "unexpectedDifferences": [],
+  "repeatable": true
+ },
+ "programs": [
+  {
+   "name": "collections",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 1.9,
+   "nativeProcessMs": 62,
+   "outputChars": 157
+  },
+  {
+   "name": "control",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.6,
+   "nativeProcessMs": 60,
+   "outputChars": 35
+  },
+  {
+   "name": "err_argcount",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3005",
+   "pyodideMs": 0.2,
+   "nativeProcessMs": 63,
+   "outputChars": 0
+  },
+  {
+   "name": "err_divzero",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3002",
+   "pyodideMs": 0.2,
+   "nativeProcessMs": 58,
+   "outputChars": 7
+  },
+  {
+   "name": "err_empty_expression",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 0,
+   "nativeProcessMs": 73,
+   "outputChars": 0
+  },
+  {
+   "name": "err_mismatch_delim",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 0,
+   "nativeProcessMs": 98,
+   "outputChars": 0
+  },
+  {
+   "name": "err_missing_argument",
+   "verdict": "identical",
+   "kind": "burrito-unformattable",
+   "code": "E2002",
+   "pyodideMs": 0,
+   "nativeProcessMs": 77,
+   "outputChars": 0
+  },
+  {
+   "name": "err_missing_newline",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E2001",
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 66,
+   "outputChars": 0
+  },
+  {
+   "name": "err_notcallable",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3004",
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 59,
+   "outputChars": 0
+  },
+  {
+   "name": "err_overload",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3006",
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 62,
+   "outputChars": 0
+  },
+  {
+   "name": "err_python_typeerror",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 79,
+   "outputChars": 0
+  },
+  {
+   "name": "err_python_valueerror_expected_colon",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 0,
+   "nativeProcessMs": 74,
+   "outputChars": 0
+  },
+  {
+   "name": "err_python_valueerror_unterminated",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 0,
+   "nativeProcessMs": 73,
+   "outputChars": 0
+  },
+  {
+   "name": "err_runtime_in_block",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3001",
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 61,
+   "outputChars": 2
+  },
+  {
+   "name": "err_undefined",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3001",
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 60,
+   "outputChars": 0
+  },
+  {
+   "name": "err_unexpected_char",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E1001",
+   "pyodideMs": 0,
+   "nativeProcessMs": 58,
+   "outputChars": 0
+  },
+  {
+   "name": "err_unicode_pos",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E1001",
+   "pyodideMs": 0,
+   "nativeProcessMs": 61,
+   "outputChars": 0
+  },
+  {
+   "name": "flood_output",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 577.9,
+   "nativeProcessMs": 367,
+   "outputChars": 1108890
+  },
+  {
+   "name": "input_multi",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.6,
+   "nativeProcessMs": 57,
+   "outputChars": 22
+  },
+  {
+   "name": "input_single",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.2,
+   "nativeProcessMs": 61,
+   "outputChars": 43
+  },
+  {
+   "name": "isolation_a",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 62,
+   "outputChars": 15
+  },
+  {
+   "name": "isolation_b",
+   "verdict": "identical",
+   "kind": "burrito",
+   "code": "E3001",
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 62,
+   "outputChars": 0
+  },
+  {
+   "name": "math",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 1.4,
+   "nativeProcessMs": 60,
+   "outputChars": 94
+  },
+  {
+   "name": "output_nonewline",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.2,
+   "nativeProcessMs": 62,
+   "outputChars": 41
+  },
+  {
+   "name": "perf_loops",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 524.2,
+   "nativeProcessMs": 394,
+   "outputChars": 11
+  },
+  {
+   "name": "perf_small",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.1,
+   "nativeProcessMs": 64,
+   "outputChars": 2
+  },
+  {
+   "name": "project_main",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.7,
+   "nativeProcessMs": 60,
+   "outputChars": 124
+  },
+  {
+   "name": "project_source",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.6,
+   "nativeProcessMs": 60,
+   "outputChars": 63
+  },
+  {
+   "name": "quantified",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.6,
+   "nativeProcessMs": 59,
+   "outputChars": 69
+  },
+  {
+   "name": "slow_progress",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 26.4,
+   "nativeProcessMs": 88,
+   "outputChars": 86
+  },
+  {
+   "name": "stubs",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.5,
+   "nativeProcessMs": 63,
+   "outputChars": 30
+  },
+  {
+   "name": "text",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 1,
+   "nativeProcessMs": 77,
+   "outputChars": 69
+  },
+  {
+   "name": "unicode_at",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 1.7,
+   "nativeProcessMs": 77,
+   "outputChars": 0
+  },
+  {
+   "name": "unicode_enumerate",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.3,
+   "nativeProcessMs": 65,
+   "outputChars": 32
+  },
+  {
+   "name": "unicode_find",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.9,
+   "nativeProcessMs": 65,
+   "outputChars": 40
+  },
+  {
+   "name": "unicode_items",
+   "verdict": "identical",
+   "kind": "python",
+   "code": null,
+   "pyodideMs": 0.2,
+   "nativeProcessMs": 76,
+   "outputChars": 0
+  },
+  {
+   "name": "unicode_length",
+   "verdict": "known-difference",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 1.1,
+   "nativeProcessMs": 62,
+   "outputChars": 26
+  },
+  {
+   "name": "unicode_slice",
+   "verdict": "identical",
+   "kind": "ok",
+   "code": null,
+   "pyodideMs": 0.2,
+   "nativeProcessMs": 69,
+   "outputChars": 42
+  }
+ ]
+}

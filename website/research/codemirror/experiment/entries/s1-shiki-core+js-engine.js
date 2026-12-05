@@ -1,0 +1,1 @@
+import {createHighlighterCoreSync} from "@shikijs/core"; import {createJavaScriptRegexEngine} from "@shikijs/engine-javascript"; import tm from "../corpus/burrito.tmLanguage.json"; const h = createHighlighterCoreSync({themes: [], langs: [tm], engine: createJavaScriptRegexEngine()}); console.log(h)

@@ -1,0 +1,95 @@
+/* Design tokens. Light by default; dark when the system prefers it (unless the user chose light) or when chosen explicitly.
+   Syntax colours are the Burrito palette from .vscode/settings.json ("Light 2026" / "Dark 2026"). */
+:root {
+  color-scheme: light;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --bg: #f3f4f6;
+  --surface: #ffffff;
+  --surface-2: #eceef1;
+  --editor-bg: #ffffff;
+  --output-bg: #fbfbfc;
+  --border: #dcdfe4;
+  --border-strong: #c3c8d0;
+  --hover: #e3e6ea;
+  --text: #1f2328;
+  --text-muted: #5b636d;
+  --gutter-text: #7b838d;
+  --active-line: #00000008;
+  --selection: #cfe2ff;
+  --selection-match: #fff1a8aa;
+  --bracket-match: #ad2e7522;
+  --bracket-match-outline: #ad2e7566;
+  --search-match: #ffe58f99;
+  --search-match-selected: #ffb86c99;
+
+  --accent: #ad2e75;
+  --accent-hover: #961f62;
+  --on-accent: #ffffff;
+  --focus: #1a6fe0;
+  --danger: #b4281c;
+  --danger-bg: #fdeceb;
+  --warn: #8a5a00;
+  --warn-bg: #fff6e0;
+  --ok: #1a7f37;
+
+  --syn-keyword: #ad2e75;
+  --syn-string: #c33b2b;
+  --syn-number: #713daa;
+  --syn-function: #354db0;
+  --syn-comment: #687078;
+  --syn-operator: #444444;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17181b;
+  --surface: #232427;
+  --surface-2: #2b2d31;
+  --editor-bg: #1e1f22;
+  --output-bg: #1a1b1e;
+  --border: #34363b;
+  --border-strong: #464951;
+  --hover: #34363c;
+  --text: #d6d6d6;
+  --text-muted: #9aa1ab;
+  --gutter-text: #727983;
+  --active-line: #ffffff0d;
+  --selection: #264f78;
+  --selection-match: #5b4c0099;
+  --bracket-match: #fc5fa333;
+  --bracket-match-outline: #fc5fa388;
+  --search-match: #5b4c00cc;
+  --search-match-selected: #8a5a00cc;
+
+  --accent: #fc5fa3;
+  --accent-hover: #ff7bb3;
+  --on-accent: #1d0a13;
+  --focus: #6aa9ff;
+  --danger: #ff7b72;
+  --danger-bg: #3a1f1f;
+  --warn: #e3b341;
+  --warn-bg: #3a3017;
+  --ok: #56d364;
+
+  --syn-keyword: #fc5fa3;
+  --syn-string: #fc6a5d;
+  --syn-number: #d0a8ff;
+  --syn-function: #a9b7ff;
+  --syn-comment: #8b949e;
+  --syn-operator: #d6d6d6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #17181b; --surface: #232427; --surface-2: #2b2d31; --editor-bg: #1e1f22; --output-bg: #1a1b1e;
+    --border: #34363b; --border-strong: #464951; --hover: #34363c; --text: #d6d6d6; --text-muted: #9aa1ab; --gutter-text: #727983;
+    --active-line: #ffffff0d; --selection: #264f78; --selection-match: #5b4c0099; --bracket-match: #fc5fa333; --bracket-match-outline: #fc5fa388;
+    --search-match: #5b4c00cc; --search-match-selected: #8a5a00cc;
+    --accent: #fc5fa3; --accent-hover: #ff7bb3; --on-accent: #1d0a13; --focus: #6aa9ff;
+    --danger: #ff7b72; --danger-bg: #3a1f1f; --warn: #e3b341; --warn-bg: #3a3017; --ok: #56d364;
+    --syn-keyword: #fc5fa3; --syn-string: #fc6a5d; --syn-number: #d0a8ff; --syn-function: #a9b7ff; --syn-comment: #8b949e; --syn-operator: #d6d6d6;
+  }
+}

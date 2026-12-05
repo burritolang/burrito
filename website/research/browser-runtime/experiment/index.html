@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Burrito browser-runtime lab</title>
+<body style="font:13px system-ui;background:#111;color:#ddd"><div id="status">idle</div>
+<script type="module">
+  const v = Date.now()          // cache-bust only the small JS sources; the large runtime files stay cacheable
+  const {BurritoRunner} = await import(`./src/client.js?v=${v}`)
+  window.BurritoRunner = BurritoRunner
+  window.cfg = {workerUrl: `./src/worker.js?v=${v}`, base: "./public/pyodide/", zip: "./public/burrito-src.zip", runner: "./src/burrito_runner.py"}
+  window.loadCorpus = async (name) => { for (const d of ["corpus", "generated/corpus"]) { const r = await fetch(`./${d}/${name}.brt`); if (r.ok) return r.text() } throw new Error("no such corpus program: " + name) }
+  window.loadStdin = async (name) => { const r = await fetch(`./corpus/${name}.stdin`); return r.ok ? (await r.text()).replace(/\n$/, "").split("\n") : [] }
+  const {install} = await import(`./src/measure.js?v=${v}`)
+  install(window)               // window.measure: the browser measurements used by the report (src/measure.js)
+  document.getElementById("status").textContent = "lab ready"
+</script>

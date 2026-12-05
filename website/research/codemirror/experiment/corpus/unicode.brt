@@ -1,0 +1,11 @@
+// Unicode & emoji: 你好 🌯
+greeting = "héllo 🌯 👨‍👩‍👧‍👦 🇨🇦"
+名前 = "ブリトー"
+café = length(greeting)
+é2 = 12
+if café > 3:
+    println("emoji ok", 名前)
+else:
+    println('single \n quoted "inner"')
+for x in [1, 2, 3]:
+    total = total + x // trailing comment

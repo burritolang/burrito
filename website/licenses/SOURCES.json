@@ -1,0 +1,132 @@
+{
+  "retrieved": "2026-12-04",
+  "pinnedFor": {
+    "pyodide": "314.0.8",
+    "python": "3.14.2",
+    "emscripten": "5.0.3",
+    "regex": "2026.3.32"
+  },
+  "about": "Upstream license texts for the components that the production site redistributes inside the Pyodide runtime, stored byte for byte as fetched from the URLs below. How each component was established as present is in THIRD_PARTY_NOTICES.md. When Pyodide or its Python/Emscripten versions change, scripts/third-party-notices.mjs fails until this list is reviewed and pinnedFor is updated.",
+  "components": [
+    {
+      "id": "pyodide",
+      "name": "Pyodide runtime: pyodide.mjs, pyodide.asm.mjs, the Pyodide parts of pyodide.asm.wasm and python_stdlib.zip, and hiwire (statically linked; the same MPL-2.0 text)",
+      "version": "314.0.8",
+      "license": "MPL-2.0",
+      "file": "pyodide-LICENSE.txt",
+      "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+      "source": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.8/LICENSE",
+      "note": "MPL-2.0 applies per file. The files are distributed unmodified; the corresponding source is at https://github.com/pyodide/pyodide (tag 314.0.8). hiwire's LICENSE at commit 6a1e67280a15d929ebeceee54a6358c9c8d5f697 is byte-identical."
+    },
+    {
+      "id": "cpython",
+      "name": "CPython 3.14.2 (statically linked into pyodide.asm.wasm) and the Python standard library (python_stdlib.zip)",
+      "version": "3.14.2",
+      "license": "PSF-2.0 (with the historical licenses in this file)",
+      "file": "cpython-LICENSE.txt",
+      "sha256": "b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.14.2/LICENSE",
+      "note": ""
+    },
+    {
+      "id": "cpython-incorporated",
+      "name": "Software incorporated into CPython 3.14.2 and therefore present in the Pyodide build: expat, libmpdec, zlib-related and hash code, and the others in this CPython document",
+      "version": "3.14.2",
+      "license": "various (see file)",
+      "file": "cpython-license.rst",
+      "sha256": "c695d550b135e53e38807e76496d1db17d22c40e461d1f3f354c86188d3305dd",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.14.2/Doc/license.rst",
+      "note": "Only the part from the heading 'Licenses and Acknowledgements for Incorporated Software' to the end is reproduced in the notices file. Some entries (for example OpenSSL) describe components that Pyodide's build disables or that are not linked; they are included rather than guessed away."
+    },
+    {
+      "id": "expat",
+      "name": "Expat (pyexpat XML parser, vendored in CPython and linked into pyodide.asm.wasm)",
+      "version": "vendored in CPython 3.14.2",
+      "license": "MIT",
+      "file": "expat-COPYING.txt",
+      "sha256": "122f2c27000472a201d337b9b31f7eb2b52d091b02857061a8880371612d9534",
+      "source": "https://raw.githubusercontent.com/python/cpython/v3.14.2/Modules/expat/COPYING",
+      "note": ""
+    },
+    {
+      "id": "libffi",
+      "name": "libffi (statically linked for _ctypes)",
+      "version": "commit f08493d249d2067c8b3207ba46693dd858f95db3",
+      "license": "MIT",
+      "file": "libffi-LICENSE.txt",
+      "sha256": "2c9c2acb9743e6b007b91350475308aee44691d96aa20eacef8e199988c8c388",
+      "source": "https://raw.githubusercontent.com/libffi/libffi/f08493d249d2067c8b3207ba46693dd858f95db3/LICENSE",
+      "note": "Version as pinned in Pyodide's cpython/Makefile at tag 314.0.8."
+    },
+    {
+      "id": "zlib",
+      "name": "zlib (Emscripten port, statically linked for the zlib module)",
+      "version": "1.3.1",
+      "license": "Zlib",
+      "file": "zlib-LICENSE.txt",
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "source": "https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE",
+      "note": "Version as pinned by Emscripten 5.0.3 (tools/ports/zlib.py)."
+    },
+    {
+      "id": "bzip2",
+      "name": "bzip2 / libbz2 (Emscripten port, statically linked for the _bz2 module)",
+      "version": "1.0.6",
+      "license": "bzip2-1.0.6 (BSD-style)",
+      "file": "bzip2-LICENSE.txt",
+      "sha256": "4919cfb14a73cd64fcef67b107613970cf1659a09aa675dba31314f373bc7204",
+      "source": "https://raw.githubusercontent.com/emscripten-ports/bzip2/1.0.6/LICENSE",
+      "note": "Version as pinned by Emscripten 5.0.3 (tools/ports/bzip2.py)."
+    },
+    {
+      "id": "xz",
+      "name": "XZ Utils liblzma (statically linked for the _lzma module)",
+      "version": "5.2.2",
+      "license": "public domain (liblzma)",
+      "file": "xz-COPYING.txt",
+      "sha256": "c4f8e14fafe458d84808a4cd8b69f94673ebe2bf8fc992291629a69ac12218f8",
+      "source": "https://raw.githubusercontent.com/tukaani-project/xz/v5.2.2/COPYING",
+      "note": "Version as pinned in Pyodide's cpython/Makefile. Only liblzma, which COPYING places in the public domain, is built into the runtime; the GPL and LGPL parts described in the file are for programs and scripts that are not part of the build."
+    },
+    {
+      "id": "zstd",
+      "name": "Zstandard (statically linked for the _zstd module)",
+      "version": "1.5.7",
+      "license": "BSD-3-Clause (offered with GPL-2.0-only; the BSD terms are used)",
+      "file": "zstd-LICENSE.txt",
+      "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+      "source": "https://raw.githubusercontent.com/facebook/zstd/v1.5.7/LICENSE",
+      "note": "Version as pinned in Pyodide's cpython/Makefile."
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite (statically linked for the _sqlite3 module)",
+      "version": "3.39.0",
+      "license": "public domain",
+      "file": "sqlite-LICENSE.md",
+      "sha256": "9c6479123f32a1ed50d9a0af203dfe8972e65035b0cdeef436b5f8d0924517fe",
+      "source": "https://raw.githubusercontent.com/sqlite/sqlite/version-3.39.0/LICENSE.md",
+      "note": "Version as pinned in Pyodide's cpython/Makefile (sqlite-autoconf-3390000)."
+    },
+    {
+      "id": "emscripten",
+      "name": "Emscripten runtime (generated JavaScript in pyodide.asm.mjs and the runtime code linked into every WebAssembly module, including the regex extension)",
+      "version": "5.0.3",
+      "license": "MIT and NCSA (dual)",
+      "file": "emscripten-LICENSE.txt",
+      "sha256": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
+      "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/LICENSE",
+      "note": "Emscripten version from the platform tag in Pyodide's lock file (emscripten_5_0_3)."
+    },
+    {
+      "id": "musl",
+      "name": "musl libc (C library linked into every Emscripten WebAssembly module)",
+      "version": "as bundled with Emscripten 5.0.3",
+      "license": "MIT",
+      "file": "musl-COPYRIGHT.txt",
+      "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
+      "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/system/lib/libc/musl/COPYRIGHT",
+      "note": ""
+    }
+  ]
+}

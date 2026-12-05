@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burrito Playground</title>
+  <meta name="description" content="Write and run Burrito programs in your browser. An online playground with a code editor, example programs and program output.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:,">
+  <script>
+    // Apply an explicit light/dark choice before first paint (otherwise the page follows the system preference via CSS).
+    try { var p = JSON.parse(localStorage.getItem("burrito.playground.prefs") || "null"); if (p && (p.theme === "light" || p.theme === "dark")) document.documentElement.dataset.theme = p.theme } catch (e) {}
+  </script>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="appbar">
+    <a class="wordmark" href="./" aria-label="Burrito Playground"><span class="wordmark-name">Burrito</span><span class="wordmark-tag">Playground</span></a>
+    <div class="appbar-actions">
+      <a class="btn btn-quiet" id="github-link" href="#" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
+      <div class="settings">
+        <button class="btn btn-quiet" id="settings-button" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="settings-popover" title="Appearance and editor settings">
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4.5h7M12 4.5h2M2 11.5h2M7 11.5h7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="10.5" cy="4.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="5.5" cy="11.5" r="1.6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span class="btn-label">Settings</span>
+        </button>
+        <div class="popover" id="settings-popover" role="dialog" aria-label="Appearance and editor settings" hidden>
+          <fieldset class="field">
+            <legend>Appearance</legend>
+            <div class="segmented" role="radiogroup" aria-label="Theme">
+              <label><input type="radio" name="theme" value="system"><span>System</span></label>
+              <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+              <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <span class="field-label" id="font-size-label">Editor font size</span>
+            <div class="stepper" role="group" aria-labelledby="font-size-label">
+              <button class="btn" type="button" id="font-smaller" aria-label="Smaller font">−</button>
+              <output id="font-size-value" aria-live="polite">14 px</output>
+              <button class="btn" type="button" id="font-larger" aria-label="Larger font">+</button>
+            </div>
+          </div>
+          <label class="field check"><input type="checkbox" id="wrap-lines"><span>Wrap long lines</span></label>
+          <p class="hint">Tab indents. To leave the editor with the keyboard, press Esc, then Tab.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar" role="toolbar" aria-label="Playground actions">
+    <label class="select-wrap" title="Load an example program">
+      <span class="visually-hidden">Examples</span>
+      <select id="examples" class="btn"><option value="">Examples…</option></select>
+    </label>
+    <span class="toolbar-sep" aria-hidden="true"></span>
+    <button class="btn" id="new-button" type="button" title="New document" aria-label="New document">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.5h5.5l3.5 3.5v9.5h-9zM9 1.5V5h3.5M8 7.5v4M6 9.5h4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <span class="btn-label">New</span>
+    </button>
+    <button class="btn" id="open-button" type="button" title="Open a local .brt file" aria-label="Open a local .brt file" aria-keyshortcuts="Control+O Meta+O">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4h4.2l1.3 1.5h7.5v7.5h-13z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      <span class="btn-label">Open</span>
+    </button>
+    <button class="btn" id="download-button" type="button" title="Download the current source" aria-label="Download the current source" aria-keyshortcuts="Control+S Meta+S">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v7.5M4.8 6.8 8 10l3.2-3.2M2.5 13h11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="btn-label">Download</span>
+    </button>
+    <span class="toolbar-spacer"></span>
+    <button class="btn btn-stop" id="stop-button" type="button" disabled title="Stop the running program" aria-label="Stop" aria-keyshortcuts="Control+. Meta+.">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" fill="currentColor"/></svg>
+      <span class="btn-label">Stop</span>
+    </button>
+    <button class="btn btn-run" id="run-button" type="button" aria-keyshortcuts="Control+Enter Meta+Enter">
+      <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z" fill="currentColor"/></svg>
+      <span class="btn-label">Run</span>
+    </button>
+    <input type="file" id="file-input" accept=".brt,text/plain" hidden>
+  </div>
+
+  <main class="workspace" id="workspace">
+    <section class="panel editor-panel" id="editor-panel" aria-label="Editor">
+      <div class="panel-head">
+        <span class="filename" id="filename">untitled.brt</span>
+        <span class="doc-state" id="doc-state" role="status"></span>
+      </div>
+      <div class="editor-host" id="editor"></div>
+    </section>
+
+    <div class="splitter" id="splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Resize editor and output panels" aria-controls="editor-panel" aria-valuemin="25" aria-valuemax="80" aria-valuenow="65" title="Drag to resize. Double-click to reset."></div>
+
+    <section class="panel exec-panel" id="exec-panel" aria-label="Execution">
+      <div class="panel-head">
+        <h2 class="panel-title">Output</h2>
+        <span class="run-summary" id="run-summary"></span>
+        <button class="btn btn-quiet" id="clear-output" type="button" title="Clear the output">Clear Output</button>
+      </div>
+      <div class="output" id="output" role="log" aria-live="polite" aria-label="Program output" tabindex="0"></div>
+      <div class="stdin" id="stdin-section">
+        <button class="stdin-toggle" id="stdin-toggle" type="button" aria-expanded="false" aria-controls="stdin-input">
+          <svg class="icon chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5 9.5 8 5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Standard input
+        </button>
+        <div class="stdin-body" id="stdin-body" hidden>
+          <textarea id="stdin-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Standard input, one line per input() call" placeholder="Text for input() to read, one line per call"></textarea>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="status-item" id="runtime-status" role="status"><span class="dot" id="runtime-dot" aria-hidden="true"></span><span id="runtime-text">Starting…</span></span>
+    <span class="status-item status-build" id="build-info"></span>
+    <span class="status-spacer"></span>
+    <span class="status-item" id="cursor-position" aria-label="Cursor position">Ln 1, Col 1</span>
+  </footer>
+</div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <form method="dialog">
+    <h2 id="dialog-title"></h2>
+    <p id="dialog-message"></p>
+    <div class="dialog-actions" id="dialog-actions"></div>
+  </form>
+</dialog>
+
+<noscript><p style="padding:1rem">The Burrito Playground needs JavaScript and WebAssembly to run programs in your browser.</p></noscript>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

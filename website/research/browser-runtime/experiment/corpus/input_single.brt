@@ -1,0 +1,4 @@
+name = input()
+println("Hello,", name)
+second = input()
+println("Second:", second)

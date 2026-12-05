@@ -1,0 +1,4 @@
+print("no newline")
+print(" then more")
+println()
+print("tail without newline")
