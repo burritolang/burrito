@@ -22,8 +22,8 @@ numbers yet, the language has no formal specification, and several parts of the 
 | Source file extension | `.brt` |
 | License | [MIT](LICENSE) |
 
-These are the project's intended official locations. The repository and the website have not been published yet, so the
-links above may not resolve until they are.
+The GitHub repository is public. The playground is built from this repository but is not deployed yet: `burritolang.org` is its
+intended address and may not serve it until it is.
 
 ## Current design direction
 
@@ -208,7 +208,8 @@ There is no language server and no autocompletion.
 
 [`website/`](website) is a single-page playground: a CodeMirror 6 editor with the real interpreter running in Pyodide
 inside a Web Worker. There is no server; the built site is static files. Runs stop after 10 seconds, output is limited to
-200,000 characters, and the interpreter's memory is capped at 256 MiB (a practical guard, not a security boundary).
+200,000 characters, and the interpreter's memory is capped at 256 MiB (a practical guard, not a security boundary). The production build links to this repository from the header and to the
+third-party license notices from the Settings menu.
 
 ```bash
 cd website

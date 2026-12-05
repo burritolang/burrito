@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 interface ImportMetaEnv {
-  /** Repository URL for the header link. Left unset on purpose until a real repository exists. */
+  /** Repository URL for the header link. Set for production builds in .env.production; the link is hidden when it is unset. */
   readonly VITE_GITHUB_URL?: string
   readonly VITE_EXECUTION_TIMEOUT_MS?: string
   readonly VITE_MAX_OUTPUT_CHARS?: string

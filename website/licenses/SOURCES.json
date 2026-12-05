@@ -1,5 +1,5 @@
 {
-  "retrieved": "2026-12-04",
+  "retrieved": "2026-12-04 (components with their own 'retrieved' field: 2026-12-05)",
   "pinnedFor": {
     "pyodide": "314.0.8",
     "python": "3.14.2",
@@ -16,7 +16,7 @@
       "file": "pyodide-LICENSE.txt",
       "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
       "source": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.8/LICENSE",
-      "note": "MPL-2.0 applies per file. The files are distributed unmodified; the corresponding source is at https://github.com/pyodide/pyodide (tag 314.0.8). hiwire's LICENSE at commit 6a1e67280a15d929ebeceee54a6358c9c8d5f697 is byte-identical."
+      "note": "MPL-2.0 applies per file. The files are served unmodified from the pyodide npm package 314.0.8 (npm registry; integrity recorded in package-lock.json). The corresponding source code is at https://github.com/pyodide/pyodide/tree/314.0.8 (tag 314.0.8). hiwire's LICENSE at commit 6a1e67280a15d929ebeceee54a6358c9c8d5f697 is byte-identical."
     },
     {
       "id": "cpython",
@@ -127,6 +127,61 @@
       "sha256": "f9bc4423732350eb0b3f7ed7e91d530298476f8fec0c6c427a1c04ade22655af",
       "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/system/lib/libc/musl/COPYRIGHT",
       "note": ""
+    },
+    {
+      "id": "libcxx",
+      "name": "libc++ (LLVM C++ standard library, as bundled with Emscripten 5.0.3; linked into pyodide.asm.wasm)",
+      "version": "as bundled with Emscripten 5.0.3 (ABI tag ne210108)",
+      "license": "Apache-2.0 WITH LLVM-exception (legacy MIT and UIUC/NCSA terms also stated in the file)",
+      "file": "llvm-libcxx-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/system/lib/libcxx/LICENSE.TXT",
+      "note": "The LLVM exceptions to the Apache 2.0 License (section 'LLVM Exceptions' in this file) waive the attribution conditions for portions embedded in object form, as here; the text is reproduced anyway. Presence in pyodide.asm.wasm was established from symbols (see THIRD_PARTY_NOTICES.md). The four LLVM texts (libc++, libc++abi, libunwind, compiler-rt) differ only in the library name in one sentence and, for compiler-rt, in a copyright year.",
+      "sha256": "539dd7aed86e8a4f12cbdd0e6c50c189c7d74847e4fecc64ce2c6ee3a01da38b",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "id": "libcxxabi",
+      "name": "libc++abi (LLVM C++ ABI library, as bundled with Emscripten 5.0.3; linked into pyodide.asm.wasm)",
+      "version": "as bundled with Emscripten 5.0.3",
+      "license": "Apache-2.0 WITH LLVM-exception (legacy MIT and UIUC/NCSA terms also stated in the file)",
+      "file": "llvm-libcxxabi-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/system/lib/libcxxabi/LICENSE.TXT",
+      "note": "The LLVM exceptions to the Apache 2.0 License (section 'LLVM Exceptions' in this file) waive the attribution conditions for portions embedded in object form, as here; the text is reproduced anyway. Presence in pyodide.asm.wasm was established from symbols (see THIRD_PARTY_NOTICES.md). The four LLVM texts (libc++, libc++abi, libunwind, compiler-rt) differ only in the library name in one sentence and, for compiler-rt, in a copyright year.",
+      "sha256": "e2b35be49f7284a45b7baca8fc7b3ab7440e7902392b2528a457816b5bb2a15c",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "id": "libunwind",
+      "name": "libunwind (LLVM unwinder, as bundled with Emscripten 5.0.3; the _Unwind_* interface is present in pyodide.asm.wasm)",
+      "version": "as bundled with Emscripten 5.0.3",
+      "license": "Apache-2.0 WITH LLVM-exception (legacy MIT and UIUC/NCSA terms also stated in the file)",
+      "file": "llvm-libunwind-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/system/lib/libunwind/LICENSE.TXT",
+      "note": "The LLVM exceptions to the Apache 2.0 License (section 'LLVM Exceptions' in this file) waive the attribution conditions for portions embedded in object form, as here; the text is reproduced anyway. Presence in pyodide.asm.wasm was established from symbols (see THIRD_PARTY_NOTICES.md). The four LLVM texts (libc++, libc++abi, libunwind, compiler-rt) differ only in the library name in one sentence and, for compiler-rt, in a copyright year.",
+      "sha256": "b5efebcaca80879234098e52d1725e6d9eb8fb96a19fce625d39184b705f7b6d",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "id": "compiler-rt",
+      "name": "compiler-rt builtins (LLVM runtime support routines, as bundled with Emscripten 5.0.3; linked into pyodide.asm.wasm)",
+      "version": "as bundled with Emscripten 5.0.3",
+      "license": "Apache-2.0 WITH LLVM-exception (legacy MIT and UIUC/NCSA terms also stated in the file)",
+      "file": "llvm-compiler-rt-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/emscripten-core/emscripten/5.0.3/system/lib/compiler-rt/LICENSE.TXT",
+      "note": "The LLVM exceptions to the Apache 2.0 License (section 'LLVM Exceptions' in this file) waive the attribution conditions for portions embedded in object form, as here; the text is reproduced anyway. Presence in pyodide.asm.wasm was established from symbols (see THIRD_PARTY_NOTICES.md). The four LLVM texts (libc++, libc++abi, libunwind, compiler-rt) differ only in the library name in one sentence and, for compiler-rt, in a copyright year.",
+      "sha256": "1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d",
+      "retrieved": "2026-12-05"
+    },
+    {
+      "id": "stackframe",
+      "name": "stackframe and error-stack-parser (ports vendored into pyodide.mjs)",
+      "version": "vendored in Pyodide 314.0.8 (src/js/vendor/stackframe)",
+      "license": "MIT",
+      "file": "pyodide-stackframe-LICENSE.txt",
+      "source": "https://raw.githubusercontent.com/pyodide/pyodide/314.0.8/src/js/vendor/stackframe/LICENSE",
+      "note": "Listed in the source map of pyodide.mjs (the only third-party sources among its 10); ports of https://github.com/stacktracejs/stackframe and https://github.com/stacktracejs/error-stack-parser.",
+      "sha256": "899da9d991cb211a3642b84e82a9ae0b4b4e44546fd207e34d7d4ec2eb40f420",
+      "retrieved": "2026-12-05"
     }
   ]
 }

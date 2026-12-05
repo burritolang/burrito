@@ -23,15 +23,15 @@ function scratchRoot() {
   return root
 }
 
-test("the bundled packages are the production dependencies without Pyodide, and no development tool", () => {
+test("the bundled packages are the production dependencies without Pyodide, plus the two build tools that put code into the bundle, and no other development tool", () => {
   const names = bundledPackages().map((p) => p.name)
-  for (const expected of ["@codemirror/view", "@codemirror/state", "@lezer/common", "crelt", "style-mod", "w3c-keyname"]) assert.ok(names.includes(expected), expected)
-  for (const unexpected of ["pyodide", "ws", "@types/emscripten", "typescript", "vite", "playwright", "lightningcss"]) assert.ok(!names.includes(unexpected), unexpected)
+  for (const expected of ["@codemirror/view", "@codemirror/state", "@lezer/common", "crelt", "style-mod", "w3c-keyname", "vite", "rolldown"]) assert.ok(names.includes(expected), expected)
+  for (const unexpected of ["pyodide", "ws", "@types/emscripten", "typescript", "playwright", "lightningcss"]) assert.ok(!names.includes(unexpected), unexpected)
 })
 
 test("a freshly generated notices file is complete", () => {
   assert.deepEqual(problems(good), [])
-  for (const marker of ["Mozilla Public License Version 2.0", "PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2", "Apache License", "libffi", "zlib", "bzip2", "XZ Utils", "Zstandard", "SQLite", "Emscripten", "musl"])
+  for (const marker of ["Mozilla Public License Version 2.0", "PYTHON SOFTWARE FOUNDATION LICENSE VERSION 2", "Apache License", "libffi", "zlib", "bzip2", "XZ Utils", "Zstandard", "SQLite", "Emscripten", "musl", "LLVM Exceptions to the Apache 2.0 License", "Eric Wendelin", "https://github.com/pyodide/pyodide/tree/314.0.8"])
     assert.ok(good.includes(marker), marker)
 })
 

@@ -326,6 +326,50 @@ async function main() {
     p = await open({keep: true}); same(label(), "Examples…", "a stored document naming an unknown example")
   })
 
+  await check("dialogs: an answer is never taken from another dialog's close event (dialogs opened back to back)", async () => {
+    // <dialog> delivers its close event in a later task. A dialog opened in the same task as the previous one's close used to be
+    // answered by that stale event ("cancel") and the previous dialog's own answer was lost. No pauses here: everything below that
+    // matters happens synchronously, and the waits are for observable states or for the event itself.
+    p = await open(); await p.ready()
+    const dlg = p.$("dialog")
+    const button = (re) => [...dlg.querySelectorAll("button")].find((b) => re.test(b.textContent))
+    const pick = (id) => { const s = p.$("examples"); s.value = id; s.dispatchEvent(new p.w.Event("change", {bubbles: true})) }
+    const nextClose = () => new Promise((resolve) => dlg.addEventListener("close", resolve, {once: true}))
+    const edit = async (text) => { p.setText(text); await waitFor(() => p.$("doc-state").textContent === "Modified", "the edit to be noticed") }
+
+    // 1. Cancel, then open the next dialog before the first one's close event has been delivered; the second must still be asking.
+    await edit('println("edited")\n')
+    pick("hello"); assert(dlg.open, "the first dialog did not open")
+    button(/^cancel$/i).click()
+    const staleClose = nextClose()
+    pick("hello"); assert(dlg.open, "the second dialog did not open")
+    await staleClose
+    assert(dlg.open, "the second dialog was closed by the first one's close event")
+    button(/^replace$/i).click()
+    await waitFor(() => !p.text().includes("edited"), "the second dialog's own answer (Replace) to take effect")
+    same(p.$("filename").textContent, "hello.brt", "the example the second dialog asked about was loaded")
+
+    // 2. Answer Replace, then open another dialog in the same task: the first answer must not be lost (it used to turn into "cancel").
+    await edit('println("edited again")\n')
+    pick("collections"); assert(dlg.open, "the third dialog did not open")
+    button(/^replace$/i).click()
+    const secondStale = nextClose()
+    p.$("new-button").click(); assert(dlg.open, "the fourth dialog (New) did not open")
+    await secondStale
+    await waitFor(() => p.$("filename").textContent === "collections.brt", "the third dialog's answer (Replace) to take effect")
+    assert(dlg.open, "the New dialog was closed by an earlier close event")
+    button(/^cancel$/i).click()
+    await waitFor(() => !dlg.open, "the New dialog to close")
+    same(p.$("filename").textContent, "collections.brt", "cancelling New left the loaded example alone")
+    // 3. Escape still means cancel, and a plain dialog still answers.
+    await edit('println("edited a third time")\n')
+    pick("hello"); assert(dlg.open, "the dialog did not open for Escape")
+    dlg.dispatchEvent(new p.w.Event("cancel", {cancelable: true})); dlg.close()
+    await waitFor(() => !dlg.open, "the dialog to close")
+    await sleep(0)
+    assert(p.text().includes("third time"), "closing without an answer must keep the document")
+  })
+
   await check("appearance: light, dark and the system preference apply", async () => {
     p = await open(); await p.ready()
     const bg = () => p.w.getComputedStyle(p.d.body).backgroundColor

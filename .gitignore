@@ -42,6 +42,9 @@ npm-debug.log*
 /website/src/generated/
 # Playwright browser binaries (npm run test:browsers)
 /website/.cache/
+# Wrangler (Cloudflare CLI) local state and local-dev secrets, created when deploying from website/
+/website/.wrangler/
+/website/.dev.vars*
 /website/test-results/
 /website/playwright-report/
 
@@ -56,5 +59,7 @@ npm-debug.log*
 # --- Secrets, logs and scratch files -------------------------------------------------------------------------------------
 .env
 .env.*
+# Tracked on purpose: public production build settings (no secrets), see the file itself.
+!/website/.env.production
 *.log
 *.tmp

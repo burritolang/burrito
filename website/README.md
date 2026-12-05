@@ -62,7 +62,7 @@ Build-time environment variables:
 |---|---|---|
 | `BURRITO_ROOT` | Directory holding Burrito's sources | `..` |
 | `BURRITO_PYTHON` | Python used to export metadata and run tests | `<root>/.venv/bin/python` if present, else `python3` |
-| `VITE_GITHUB_URL` | Shows a GitHub link in the header (http/https only). No link is shown when unset. | unset |
+| `VITE_GITHUB_URL` | Shows a GitHub link in the header (http/https only); no link is shown when unset. Production builds read it from the tracked `website/.env.production` (the official repository); an environment variable overrides it, and `npm run dev` does not read it. | `.env.production` |
 | `VITE_EXECUTION_TIMEOUT_MS` | Time one run may take | 10000 |
 | `VITE_MAX_OUTPUT_CHARS` | Output accepted per run | 200000 |
 | `VITE_MAX_SOURCE_CHARS` | Source size accepted | 100000 |
@@ -80,6 +80,7 @@ src/runtime/worker.ts              module worker: loads Pyodide, `regex`, the Bu
 python/burrito_runner.py           thin adapter: tokenize -> parse -> evaluate; returns a JSON result
 scripts/build-assets.mjs           generates everything below at build time (`--metadata`: only the metadata, for type checking)
 scripts/third-party-notices.mjs    builds THIRD-PARTY-NOTICES.txt from licenses/ and node_modules; also used by check-dist
+wrangler.jsonc, public/_headers    Cloudflare deployment settings (see "Deploying to Cloudflare"); .env.production: the repository link
 licenses/                          upstream license texts for the software built into Pyodide (+ SOURCES.json, tracked)
 src/generated/                     language metadata, build info, interpreter manifest (generated, not edited)
 public/runtime/                    burrito-<hash>.zip, Pyodide 314.0.8 files, `regex` wheel (generated, not tracked)
@@ -136,9 +137,107 @@ guard, not a security boundary, and a time limit is still not a memory limit.
 * `scripts/check-dist.mjs` fails the build if `dist/` contains research files, virtual environments, caches, source maps
   or sources, if the packaged interpreter does not match its manifest, if the memory-growth scan fails (above), or if
   `THIRD-PARTY-NOTICES.txt` is missing, incomplete or out of date for the shipped runtime.
-* `THIRD-PARTY-NOTICES.txt` is served from the site root and carries the licenses of the bundled JavaScript, Pyodide and the
-  software built into it, and `regex` (see [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). Upgrading Pyodide makes
-  the build fail until `licenses/SOURCES.json` has been reviewed.
+* `THIRD-PARTY-NOTICES.txt` is served from the site root, is linked from Settings ("Third-party licenses") and carries the
+  licenses of the bundled JavaScript, Pyodide and the software built into it, and `regex` (see
+  [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). Upgrading Pyodide makes the build fail until
+  `licenses/SOURCES.json` has been reviewed.
+* `public/_headers` (copied into `dist/`) sets the cache policy below and the encoding of the notices file. Cloudflare reads it as
+  configuration (Wrangler reports "Ignoring asset: _headers": it is not uploaded as a file); other hosts ignore it. Nothing in it is
+  needed for the site to work.
+* `scripts/check-dist.mjs` also requires the built page to link to the notices and to carry the repository URL from
+  `.env.production` (or `VITE_GITHUB_URL`), and proves the cache policy below (it fails the build when a path that `_headers`
+  caches as immutable is not content-addressed).
+
+### Cache policy
+
+| Path | `Cache-Control` | Why it is safe |
+|---|---|---|
+| `/assets/*` (page script, worker script, stylesheet) | `public, max-age=31536000, immutable` | Vite names every file after a hash of its content (`index-<hash>.js`). |
+| `/runtime/burrito-<hash>.zip` | same | The name carries the first 12 hex digits of a hash over the path and SHA-256 of every packed source file, so one name means one file set; the zip itself is deterministic. |
+| `/runtime/pyodide-<version>/*` | same | The directory is named after the exact `pyodide` package version (pinned in `package.json` and `package-lock.json`). It holds that version's own files, which the build copies unmodified from `node_modules`, plus the one `regex` wheel whose SHA-256 is in Pyodide's lock file. `check-dist.mjs` verifies each file against those sources and rejects any other file under `/runtime/`. A new Pyodide version gets a new directory. |
+| `/index.html`, `/` | Cloudflare's default: `public, max-age=0, must-revalidate` with an `ETag` | Refreshed on every visit, so a deployment is picked up at once. |
+| `/THIRD-PARTY-NOTICES.txt` | same default (the rule only sets its encoding) | Stable name, changes with dependencies, so it is revalidated. |
+
+Nothing with a stable name is cached for long. Consequence of content-addressed names: after a deployment that changes the
+interpreter, a tab that was opened before it asks for the old `burrito-<hash>.zip` when it restarts its worker; the browser usually
+still has it, but if not the request is a 404 and a reload fixes it (Cloudflare's "version skew"; during the few seconds a
+deployment takes to propagate, a new page can briefly meet a location that still serves the old version and fail the same way).
+
+## Deploying to Cloudflare
+
+Status: **prepared, not deployed.** `burritolang.org` does not serve the playground yet. Nothing below has been run against a
+Cloudflare account; the steps follow Cloudflare's documentation as of 2026-12-05.
+
+**Recommended: build locally, upload `dist/` with Wrangler to a Workers static-assets project.** The thing that is deployed is
+exactly the directory that `npm run build` has just verified (content allowlist, notices, memory-growth scan, links), built in
+the environment this project is developed and tested in. Cloudflare's current guidance for new static sites is Workers static
+assets (`wrangler deploy`); Pages "Direct Upload" is the older route for the same job. Static asset requests are free and
+unlimited, the per-file limit is 25 MiB (the largest file here is `pyodide.asm.wasm`, about 9.6 MB) and the file limit is 20,000
+(`dist/` has 13 files; `_headers` is read as configuration, so 12 are uploaded).
+
+Why not a Git-connected build (yet): the build needs a Python with `regex` (the build imports the interpreter to generate the
+language metadata and to test it), Node 22.18 or newer, `npm ci`, and a download of the `regex` wheel from jsDelivr, all inside
+Cloudflare's build image whose default tool versions are updated over time. That is workable (settings below) but adds moving
+parts that fail at deploy time, and a repository root that contains the interpreter and the site (the build must run in
+`website/` and reach `../requirements.txt`). Choose it when automatic deploys on every push are wanted.
+
+### Steps (direct upload)
+
+Prerequisites: a Cloudflare account with `burritolang.org` added as an active zone (needed only for the custom domain), and the
+repository's native environment (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` at the repository root).
+
+```bash
+cd website
+npm ci
+npm run build                                   # assets, typecheck, production build, dist check: must end with "dist check passed"
+npm test                                        # optional but recommended
+npx wrangler@4.171.0 login                      # opens a browser; do not paste tokens anywhere
+npx wrangler@4.171.0 deploy --dry-run           # lists what would be uploaded: nothing is deployed
+npx wrangler@4.171.0 deploy                     # creates/updates the Worker "burrito-playground" and prints its workers.dev address
+```
+
+`wrangler.jsonc` configures this: the Worker name, the compatibility date and `assets.directory = ./dist`; there is no Worker
+code and no route. Wrangler is not a dependency of this project; the version above is the latest at the time of writing.
+
+1. **Check the workers.dev address first.** The page loads, the status bar reaches "Runtime ready", Run works on the default
+   example, the header's GitHub link opens `https://github.com/burritolang/burrito`, and Settings has a working "Third-party
+   licenses" link. Check headers: `curl -sI <address>/runtime/pyodide-314.0.8/pyodide.asm.wasm` should show
+   `content-type: application/wasm` and an `immutable` `cache-control`; `curl -sI <address>/THIRD-PARTY-NOTICES.txt` should show
+   `charset=utf-8`; `curl -sI <address>/` should not be `immutable`. Test once in Safari and Firefox, which are not covered by the
+   automated checks.
+2. **Attach the domain** (changes DNS, so do it deliberately). Before: open the zone's DNS records in the Cloudflare dashboard and
+   export or screenshot them all, especially the `MX`, `TXT` (SPF, DMARC) and DKIM records that carry mail for
+   `contact@` and `security@burritolang.org`. Then: Workers & Pages, `burrito-playground`, Settings, Domains & Routes, Add,
+   Custom Domain, `burritolang.org`. Cloudflare creates the record(s) for that hostname and the certificate itself. Cloudflare
+   documents that it refuses a hostname that already has a `CNAME` record; its documentation does not say what happens to an
+   existing `A`/`AAAA` record on the same name, nor does it mention mail records, so this was **not verified**: if the dashboard
+   reports a conflict, remove only the conflicting address record for that one name (for example a registrar parking record) and
+   never an `MX`, `TXT` or DKIM record. After: compare the DNS list with the export (mail records must be unchanged) and send a test
+   message to both addresses. Mail records are a different record type from the address record the Custom Domain adds, and DNS
+   allows them side by side at the apex, but confirm it on the real zone. Repeat the site checks on the real domain.
+3. **Roll back** with `npx wrangler@4.171.0 rollback` (or the Versions tab of the Worker in the dashboard).
+4. After the first real deployment, update the root README's status sentence ("not deployed yet").
+
+Known Workers static-assets behaviours that matter here: a `Range` request for a file returns the whole file with `200` (Safari's
+media playback is the documented case; this site streams no media and `fetch`es its files whole), a new deployment can briefly serve
+a page and its assets from different versions (the assets are content-addressed, so an old page keeps working from its own
+files), and path matching is case-sensitive.
+
+### Alternative: Git-connected builds (Workers Builds)
+
+Connect `burritolang/burrito` under Workers & Pages, Create, Import a repository, with:
+
+| Setting | Value |
+|---|---|
+| Root directory | `website` |
+| Build command | `python3 -m venv ../.venv && ../.venv/bin/pip install -r ../requirements.txt && npm ci && npm run build` |
+| Deploy command | `npx wrangler@4.171.0 deploy` |
+| Build variables | `NODE_VERSION` = `24` (anything from 22.18 on), `PYTHON_VERSION` = `3.14` (3.12 or newer) |
+
+The build is fail-closed: a failed `dist check` fails the build and nothing is deployed. The native `regex` is pinned by
+`requirements.txt`, the Pyodide `regex` wheel by the SHA-256 in Pyodide's own lock file (checked by `scripts/build-assets.mjs`), and everything else by `package-lock.json`.
+Untested: whether the build image allows the virtual-environment step, and whether the clean-checkout build reproduces this
+repository's `dist/` (it did on a local clean checkout, byte for byte).
 
 ## Known limitations
 
