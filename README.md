@@ -14,7 +14,8 @@ numbers yet, the language has no formal specification, and several parts of the 
 |---|---|
 | Project | Burrito |
 | Organization | Burrito (`burritolang`) |
-| Website | <https://burritolang.org> |
+| Official homepage | <https://burritolang.org> |
+| Interactive playground | <https://play.burritolang.org> |
 | GitHub organization | <https://github.com/burritolang> |
 | Repository | <https://github.com/burritolang/burrito> |
 | General contact | contact@burritolang.org |
@@ -22,8 +23,9 @@ numbers yet, the language has no formal specification, and several parts of the 
 | Source file extension | `.brt` |
 | License | [MIT](LICENSE) |
 
-The GitHub repository is public. The playground is built from this repository but is not deployed yet: `burritolang.org` is its
-intended address and may not serve it until it is.
+The GitHub repository is public, and the playground (built from [`website/playground/`](website/playground)) is live at
+<https://play.burritolang.org>. The homepage ([`website/landing/`](website/landing)) is prepared but not deployed yet, so
+`burritolang.org` may not serve it until it is.
 
 ## Current design direction
 
@@ -206,27 +208,27 @@ There is no language server and no autocompletion.
 
 ## Browser playground
 
-[`website/`](website) is a single-page playground: a CodeMirror 6 editor with the real interpreter running in Pyodide
+[`website/playground/`](website/playground) is a single-page playground: a CodeMirror 6 editor with the real interpreter running in Pyodide
 inside a Web Worker. There is no server; the built site is static files. Runs stop after 10 seconds, output is limited to
 200,000 characters, and the interpreter's memory is capped at 256 MiB (a practical guard, not a security boundary). The production build links to this repository from the header and to the
 third-party license notices from the Settings menu.
 
 ```bash
-cd website
+cd website/playground
 npm ci
 npm run dev          # development server
 npm run typecheck    # type checking (generates only the language metadata it needs)
 npm test             # unit, packaging, conformance and example checks
-npm run build        # production build into website/dist
-npm run preview      # serve website/dist locally
+npm run build        # production build into website/playground/dist
+npm run preview      # serve website/playground/dist locally
 ```
 
-Node.js 22.18 or newer is required. The website build imports Burrito itself, so it needs a Python that can import it
+Node.js 22.18 or newer is required. The playground build imports Burrito itself, so it needs a Python that can import it
 (that is, one with `regex` installed): it uses `.venv/bin/python` in this directory when that exists, so create the virtual
 environment above first, or set `BURRITO_PYTHON` to another interpreter. The first `npm run dev`, `npm test` or `npm run build`
 also downloads the Pyodide build of `regex` (about 200 KB) and checks its SHA-256. The build reads Burrito's sources and never
 modifies them. Generated files (`dist/`, `public/runtime/`, `src/generated/`, the notices file) are not tracked; see
-[`website/README.md`](website/README.md) for the details, the limits and the hosting notes.
+[`website/playground/README.md`](website/playground/README.md) for the details, the limits and the hosting notes.
 
 ## Known limitations
 
@@ -254,9 +256,11 @@ These describe the interpreter as it is. None of it is hidden or worked around i
 | `LICENSE` | Burrito's license (MIT) |
 | `requirements.txt` | Native Python dependency |
 | `editor/` | TextMate bundle and VS Code extension |
-| `website/` | Browser playground (Vite, TypeScript, CodeMirror 6, Pyodide) with its tests and build scripts |
-| `website/licenses/` | Upstream license texts for the software the playground redistributes |
-| `website/research/` | Two closed investigations that led to the playground's design (`codemirror/`, `browser-runtime/`), kept with their reproduction steps |
+| `website/` | Everything that is published on the web, one directory per site, each deployed on its own |
+| `website/landing/` | Homepage for `burritolang.org`: plain HTML and CSS, no build step, no dependencies |
+| `website/playground/` | Browser playground for `play.burritolang.org` (Vite, TypeScript, CodeMirror 6, Pyodide) with its tests and build scripts |
+| `website/playground/licenses/` | Upstream license texts for the software the playground redistributes |
+| `website/playground/research/` | Two closed investigations that led to the playground's design (`codemirror/`, `browser-runtime/`), kept with their reproduction steps |
 
 ## License and third-party notices
 

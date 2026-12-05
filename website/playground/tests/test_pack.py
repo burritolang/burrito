@@ -1,7 +1,7 @@
 """Tests for the interpreter packer (scripts/pack_burrito.py).  No third-party packages needed.
 
     python3 -B tests/test_pack.py                  # synthetic project with decoys + determinism
-    python3 -B tests/test_pack.py --real      (BURRITO_ROOT defaults to the directory above website/; BURRITO_PYTHON to <root>/.venv/bin/python)
+    python3 -B tests/test_pack.py --real      (BURRITO_ROOT defaults to the repository root; BURRITO_PYTHON to <root>/.venv/bin/python)
         # additionally: pack the real Burrito project, check the file list, check that Burrito was not
         # touched, and run a program from ONLY the extracted packed files (self-containment check)
 """
@@ -152,7 +152,7 @@ def tree_state(root: str) -> list:
 
 
 def real_tests() -> None:
-    root = os.path.abspath(os.environ.get("BURRITO_ROOT") or os.path.join(HERE, "..", ".."))
+    root = os.path.abspath(os.environ.get("BURRITO_ROOT") or os.path.join(HERE, "..", "..", ".."))
     venv = os.path.join(root, ".venv", "bin", "python")
     python = os.environ.get("BURRITO_PYTHON") or (venv if os.path.exists(venv) else sys.executable)
     runner = os.path.join(HERE, "..", "python", "burrito_runner.py")

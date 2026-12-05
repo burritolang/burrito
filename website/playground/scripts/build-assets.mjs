@@ -3,7 +3,7 @@
 //   1. src/generated/language-metadata.json   keywords, atoms and builtins read from Burrito (lexer.KEYWORDS, lexer.BOOLEANS,
 //                                              stdlib.registry.get_functions()) by scripts/export_language_metadata.py
 //   2. public/runtime/burrito-<hash>.zip       the interpreter sources, selected by scripts/pack_burrito.py (reachability from the
-//                                              website runner python/burrito_runner.py; nothing is copied by hand)
+//                                              playground runner python/burrito_runner.py; nothing is copied by hand)
 //   3. public/runtime/pyodide-<version>/       Pyodide runtime files from node_modules, plus the `regex` wheel Burrito needs,
 //                                              downloaded once and verified against the sha256 in Pyodide's own lock file
 //   4. src/generated/build-info.json           what the status bar shows (Burrito source hash, file count, Pyodide/Python versions)
@@ -14,7 +14,7 @@
 //                 public/ and nothing is downloaded, so it is quick and works without network access. Run by `npm run typecheck`.
 //
 // Environment:
-//   BURRITO_ROOT    the Burrito project (default: the directory above website/)
+//   BURRITO_ROOT    the Burrito project (default: two directories above this one, i.e. the repository root)
 //   BURRITO_PYTHON  interpreter that can import Burrito, i.e. with the `regex` package (default: <root>/.venv/bin/python if it
 //                   exists, otherwise `python3`). Only the metadata export imports Burrito; packing needs plain Python.
 //   PYODIDE_WHEEL_BASE  override the download location of the regex wheel (must end with /)
@@ -26,7 +26,7 @@ import {dirname, join, resolve} from "node:path"
 import {fileURLToPath} from "node:url"
 
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..")
-const root = resolve(process.env.BURRITO_ROOT ?? join(site, ".."))
+const root = resolve(process.env.BURRITO_ROOT ?? join(site, "..", ".."))      // website/playground/ -> the repository root
 const venvPython = join(root, ".venv/bin/python")
 const python = process.env.BURRITO_PYTHON ?? (existsSync(venvPython) ? venvPython : "python3")
 const metadataOnly = process.argv.includes("--metadata")

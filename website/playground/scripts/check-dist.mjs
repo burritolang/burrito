@@ -111,7 +111,7 @@ else {
 if (!files.includes("index.html") || !/href="\.\/THIRD-PARTY-NOTICES\.txt"/.test(readFileSync(join(dist, "index.html"), "utf8"))) problems.push("index.html does not link to THIRD-PARTY-NOTICES.txt (Settings)")
 const envFile = existsSync(join(site, ".env.production")) ? readFileSync(join(site, ".env.production"), "utf8") : ""
 const repoUrl = process.env.VITE_GITHUB_URL ?? /^VITE_GITHUB_URL=(.+)$/m.exec(envFile)?.[1]?.trim()
-if (!repoUrl) problems.push("no repository link configured: set VITE_GITHUB_URL in website/.env.production")
+if (!repoUrl) problems.push("no repository link configured: set VITE_GITHUB_URL in website/playground/.env.production")
 else {
   let normalised = null
   try { normalised = new URL(repoUrl).href } catch { /* reported below */ }

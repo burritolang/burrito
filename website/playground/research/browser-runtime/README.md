@@ -2,7 +2,7 @@
 
 Preserved artifacts of the 2026-12-04 investigation into running the **actual, unmodified Burrito interpreter** in a browser. `REPORT.md` has the findings and the approved decisions; `experiment/` holds the disposable experiment sources and the measurement records. This is research material, **not** the production website. Burrito itself is only ever read, never modified.
 
-Location: `website/research/browser-runtime/` inside the Burrito project (sibling of `website/research/codemirror/`, which this directory does not touch or depend on).
+Location: `website/playground/research/browser-runtime/` inside the Burrito project (sibling of `website/playground/research/codemirror/`, which this directory does not touch or depend on).
 
 ## Layout
 
@@ -42,7 +42,7 @@ export BURRITO_ROOT=/path/to/Burrito          # the Burrito project directory (o
 export BURRITO_PYTHON=/path/to/python         # interpreter that can import Burrito (e.g. its .venv/bin/python)
 ```
 
-Inside the project, `export BURRITO_ROOT=../../../..` works when run from `experiment/`. Everything uses `python -B`, so nothing is written into Burrito.
+Inside the project, `export BURRITO_ROOT=../../../../..` works when run from `experiment/` (the root is five levels up: `browser-runtime`, `research`, `playground`, `website`, then the root). Everything uses `python -B`, so nothing is written into Burrito.
 
 ## Reproduce
 

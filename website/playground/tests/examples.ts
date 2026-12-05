@@ -11,7 +11,7 @@ import {examples} from "../src/app/examples.ts"
 import {bootNodeRuntime} from "./node-runtime.ts"
 
 const here = dirname(fileURLToPath(import.meta.url))
-const root = resolve(process.env.BURRITO_ROOT ?? join(here, "..", ".."))
+const root = resolve(process.env.BURRITO_ROOT ?? join(here, "..", "..", ".."))
 const python = process.env.BURRITO_PYTHON ?? (existsSync(join(root, ".venv/bin/python")) ? join(root, ".venv/bin/python") : "python3")
 const manifest = JSON.parse(readFileSync(join(here, "../src/generated/interpreter-manifest.json"), "utf8")) as {files: Array<{path: string}>}
 

@@ -5,11 +5,11 @@
   "type": "module",
   "description": "Burrito Playground: run the actual Burrito interpreter in the browser.",
   "license": "MIT",
-  "homepage": "https://burritolang.org",
+  "homepage": "https://play.burritolang.org",
   "repository": {
     "type": "git",
     "url": "https://github.com/burritolang/burrito.git",
-    "directory": "website"
+    "directory": "website/playground"
   },
   "bugs": {
     "url": "https://github.com/burritolang/burrito/issues"

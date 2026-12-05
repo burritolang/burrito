@@ -1,7 +1,7 @@
 // Lexer conformance: the editor's tokenizer (src/editor/language.ts) against the REAL lexer.py, token by token.
 // Retained from the CodeMirror investigation. A lexer-valid input must give identical token starts and categories; for inputs the
 // real lexer rejects, the editor must mark the offending character. A failure means lexical drift between Burrito and the editor.
-//   node tests/conformance.ts          (BURRITO_ROOT defaults to the directory above website/; BURRITO_PYTHON to <root>/.venv/bin/python or python3)
+//   node tests/conformance.ts          (BURRITO_ROOT defaults to the repository root, three levels above this file; BURRITO_PYTHON to <root>/.venv/bin/python or python3)
 import {execFileSync} from "node:child_process"
 import {existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs"
 import {tmpdir} from "node:os"
@@ -12,7 +12,7 @@ import {streamParser} from "../src/editor/language.ts"
 import {examples} from "../src/app/examples.ts"
 
 const here = dirname(fileURLToPath(import.meta.url))
-const root = resolve(process.env.BURRITO_ROOT ?? join(here, "..", ".."))
+const root = resolve(process.env.BURRITO_ROOT ?? join(here, "..", "..", ".."))
 const python = process.env.BURRITO_PYTHON ?? (existsSync(join(root, ".venv/bin/python")) ? join(root, ".venv/bin/python") : "python3")
 const work = mkdtempSync(join(tmpdir(), "burrito-conformance-"))
 

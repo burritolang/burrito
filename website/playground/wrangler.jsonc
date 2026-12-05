@@ -1,0 +1,18 @@
+// Cloudflare Workers static assets: serves the built playground (dist/) with no Worker code. Wrangler is not a dependency of this
+// project; run it with `npx wrangler@<version> deploy` after `npm run build` (see "Deploying to Cloudflare" in README.md).
+// The production domain is declared explicitly: play.burritolang.org is this Worker's Custom Domain (first attached in the Cloudflare
+// dashboard), so a deploy states the same domain instead of leaving it to the dashboard, see "Custom domain" in README.md.
+// With a route declared, `workers_dev` defaults to false: a deploy does not (re-)enable a workers.dev address.
+{
+  "name": "burrito-playground",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "play.burritolang.org",
+      "custom_domain": true
+    }
+  ]
+}

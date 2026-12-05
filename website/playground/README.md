@@ -3,10 +3,12 @@
 A single-page playground that runs the **actual Burrito interpreter** in the browser. The editor is CodeMirror 6; the
 interpreter runs in Pyodide inside a module Web Worker. No backend: the built site is static files.
 
-This directory is part of the Burrito repository (see the [root README](../README.md) for the language itself) and is
-released under the same [MIT License](../LICENSE); the third-party software it redistributes keeps its own licenses. It reads the
-Burrito sources from its parent directory at build time and never writes to them. `research/` holds the two completed
-investigations (CodeMirror, browser runtime) and is not part of the site.
+This directory (`website/playground/`) is part of the Burrito repository (see the [root README](../../README.md) for the language
+itself) and is released under the same [MIT License](../../LICENSE); the third-party software it redistributes keeps its own licenses.
+It is live at <https://play.burritolang.org>. The homepage, <https://burritolang.org>, is a separate site in
+[`../landing/`](../landing) with its own Worker; the two share no code and are built and deployed independently. The playground
+reads the Burrito sources from the repository root (two directories up) at build time and never writes to them. `research/` holds
+the two completed investigations (CodeMirror, browser runtime) and is not part of the site.
 
 **Native and browser environments differ.** The playground runs Python 3.14.2 and `regex` 2026.3.32 inside Pyodide 314.0.8,
 pinned by `package-lock.json`. The native interpreter is pinned separately by the root `requirements.txt` (`regex` 2026.11.7,
@@ -26,7 +28,7 @@ The build finds `.venv/bin/python` in the repository root by itself. To use anot
 (see the table below); without either, the build stops with "No module named regex".
 
 ```bash
-cd website
+cd website/playground
 npm ci               # installs the pinned dependencies from package-lock.json
 npm run dev          # generates the assets, then starts Vite
 ```
@@ -60,9 +62,9 @@ Build-time environment variables:
 
 | Variable | Meaning | Default |
 |---|---|---|
-| `BURRITO_ROOT` | Directory holding Burrito's sources | `..` |
+| `BURRITO_ROOT` | Directory holding Burrito's sources | `../..` (the repository root) |
 | `BURRITO_PYTHON` | Python used to export metadata and run tests | `<root>/.venv/bin/python` if present, else `python3` |
-| `VITE_GITHUB_URL` | Shows a GitHub link in the header (http/https only); no link is shown when unset. Production builds read it from the tracked `website/.env.production` (the official repository); an environment variable overrides it, and `npm run dev` does not read it. | `.env.production` |
+| `VITE_GITHUB_URL` | Shows a GitHub link in the header (http/https only); no link is shown when unset. Production builds read it from the tracked `website/playground/.env.production` (the official repository); an environment variable overrides it, and `npm run dev` does not read it. | `.env.production` |
 | `VITE_EXECUTION_TIMEOUT_MS` | Time one run may take | 10000 |
 | `VITE_MAX_OUTPUT_CHARS` | Output accepted per run | 200000 |
 | `VITE_MAX_SOURCE_CHARS` | Source size accepted | 100000 |
@@ -139,7 +141,7 @@ guard, not a security boundary, and a time limit is still not a memory limit.
   `THIRD-PARTY-NOTICES.txt` is missing, incomplete or out of date for the shipped runtime.
 * `THIRD-PARTY-NOTICES.txt` is served from the site root, is linked from Settings ("Third-party licenses") and carries the
   licenses of the bundled JavaScript, Pyodide and the software built into it, and `regex` (see
-  [`../THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)). Upgrading Pyodide makes the build fail until
+  [`../../THIRD_PARTY_NOTICES.md`](../../THIRD_PARTY_NOTICES.md)). Upgrading Pyodide makes the build fail until
   `licenses/SOURCES.json` has been reviewed.
 * `public/_headers` (copied into `dist/`) sets the cache policy below and the encoding of the notices file. Cloudflare reads it as
   configuration (Wrangler reports "Ignoring asset: _headers": it is not uploaded as a file); other hosts ignore it. Nothing in it is
@@ -165,8 +167,10 @@ deployment takes to propagate, a new page can briefly meet a location that still
 
 ## Deploying to Cloudflare
 
-Status: **prepared, not deployed.** `burritolang.org` does not serve the playground yet. Nothing below has been run against a
-Cloudflare account; the steps follow Cloudflare's documentation as of 2026-12-05.
+Status: **deployed** at <https://play.burritolang.org> (Worker `burrito-playground`; its custom domain was attached in the Cloudflare
+dashboard, not in `wrangler.jsonc`). The steps below are those prepared on 2026-12-05 from Cloudflare's documentation; they describe how
+the site is built and updated. The homepage, `burritolang.org`, is a different Worker (`burrito-landing`, see
+[`../landing/README.md`](../landing/README.md)) and is not touched by anything here.
 
 **Recommended: build locally, upload `dist/` with Wrangler to a Workers static-assets project.** The thing that is deployed is
 exactly the directory that `npm run build` has just verified (content allowlist, notices, memory-growth scan, links), built in
@@ -179,11 +183,11 @@ Why not a Git-connected build (yet): the build needs a Python with `regex` (the 
 language metadata and to test it), Node 22.18 or newer, `npm ci`, and a download of the `regex` wheel from jsDelivr, all inside
 Cloudflare's build image whose default tool versions are updated over time. That is workable (settings below) but adds moving
 parts that fail at deploy time, and a repository root that contains the interpreter and the site (the build must run in
-`website/` and reach `../requirements.txt`). Choose it when automatic deploys on every push are wanted.
+`website/playground/` and reach `../../requirements.txt`). Choose it when automatic deploys on every push are wanted.
 
 ### Steps (direct upload)
 
-Prerequisites: a Cloudflare account with `burritolang.org` added as an active zone (needed only for the custom domain), and the
+Prerequisites: a Cloudflare account that owns the `burrito-playground` Worker, and the
 repository's native environment (`python3 -m venv .venv && .venv/bin/pip install -r requirements.txt` at the repository root).
 
 ```bash
@@ -193,30 +197,27 @@ npm run build                                   # assets, typecheck, production 
 npm test                                        # optional but recommended
 npx wrangler@4.171.0 login                      # opens a browser; do not paste tokens anywhere
 npx wrangler@4.171.0 deploy --dry-run           # lists what would be uploaded: nothing is deployed
-npx wrangler@4.171.0 deploy                     # creates/updates the Worker "burrito-playground" and prints its workers.dev address
+npx wrangler@4.171.0 deploy                     # updates the Worker "burrito-playground" (see "Custom domain" below first)
 ```
 
-`wrangler.jsonc` configures this: the Worker name, the compatibility date and `assets.directory = ./dist`; there is no Worker
-code and no route. Wrangler is not a dependency of this project; the version above is the latest at the time of writing.
+`wrangler.jsonc` configures this: the Worker name, the compatibility date, `assets.directory = ./dist` and the production domain,
+declared as `"routes": [{"pattern": "play.burritolang.org", "custom_domain": true}]`; there is no Worker code. With a route declared,
+`workers_dev` defaults to `false`, so a deploy does not (re-)enable a workers.dev address. Wrangler is not a dependency of this project; the version above is the latest at the time of writing.
 
-1. **Check the workers.dev address first.** The page loads, the status bar reaches "Runtime ready", Run works on the default
-   example, the header's GitHub link opens `https://github.com/burritolang/burrito`, and Settings has a working "Third-party
-   licenses" link. Check headers: `curl -sI <address>/runtime/pyodide-314.0.8/pyodide.asm.wasm` should show
-   `content-type: application/wasm` and an `immutable` `cache-control`; `curl -sI <address>/THIRD-PARTY-NOTICES.txt` should show
-   `charset=utf-8`; `curl -sI <address>/` should not be `immutable`. Test once in Safari and Firefox, which are not covered by the
-   automated checks.
-2. **Attach the domain** (changes DNS, so do it deliberately). Before: open the zone's DNS records in the Cloudflare dashboard and
-   export or screenshot them all, especially the `MX`, `TXT` (SPF, DMARC) and DKIM records that carry mail for
-   `contact@` and `security@burritolang.org`. Then: Workers & Pages, `burrito-playground`, Settings, Domains & Routes, Add,
-   Custom Domain, `burritolang.org`. Cloudflare creates the record(s) for that hostname and the certificate itself. Cloudflare
-   documents that it refuses a hostname that already has a `CNAME` record; its documentation does not say what happens to an
-   existing `A`/`AAAA` record on the same name, nor does it mention mail records, so this was **not verified**: if the dashboard
-   reports a conflict, remove only the conflicting address record for that one name (for example a registrar parking record) and
-   never an `MX`, `TXT` or DKIM record. After: compare the DNS list with the export (mail records must be unchanged) and send a test
-   message to both addresses. Mail records are a different record type from the address record the Custom Domain adds, and DNS
-   allows them side by side at the apex, but confirm it on the real zone. Repeat the site checks on the real domain.
+1. **After a deployment, check** <https://play.burritolang.org>: the page loads, the status bar reaches "Runtime ready", Run works on the
+   default example, the header's GitHub link opens `https://github.com/burritolang/burrito`, and Settings has a working "Third-party
+   licenses" link. Check headers: `curl -sI https://play.burritolang.org/runtime/pyodide-314.0.8/pyodide.asm.wasm` should show
+   `content-type: application/wasm` and an `immutable` `cache-control`; `curl -sI https://play.burritolang.org/THIRD-PARTY-NOTICES.txt`
+   should show `charset=utf-8`; `curl -sI https://play.burritolang.org/` should not be `immutable`.
+2. **Custom domain.** `play.burritolang.org` was first attached to the Worker in the dashboard, and `wrangler.jsonc` now declares the same
+   domain explicitly (`custom_domain: true`), so every deploy states the domain the Worker already has instead of leaving it to the
+   dashboard. Cloudflare's documentation says that routes declared in the Wrangler configuration override routes changed in the
+   dashboard on the next deploy; it does not say what Wrangler does when a deploy declares a Custom Domain that is already attached to
+   the same Worker, and that was **not verified** (this configuration has not been deployed yet). After the first deploy that uses it,
+   confirm that the Worker's Domains & Routes list still shows `play.burritolang.org` once and that the site answers there. Deploying
+   needs Editor access to the Worker and Workers Routes Write on the zone. The same applies to the homepage Worker, which declares
+   `burritolang.org` the same way ([`../landing/README.md`](../landing/README.md)); neither Worker touches the other's domain.
 3. **Roll back** with `npx wrangler@4.171.0 rollback` (or the Versions tab of the Worker in the dashboard).
-4. After the first real deployment, update the root README's status sentence ("not deployed yet").
 
 Known Workers static-assets behaviours that matter here: a `Range` request for a file returns the whole file with `200` (Safari's
 media playback is the documented case; this site streams no media and `fetch`es its files whole), a new deployment can briefly serve
@@ -229,8 +230,8 @@ Connect `burritolang/burrito` under Workers & Pages, Create, Import a repository
 
 | Setting | Value |
 |---|---|
-| Root directory | `website` |
-| Build command | `python3 -m venv ../.venv && ../.venv/bin/pip install -r ../requirements.txt && npm ci && npm run build` |
+| Root directory | `website/playground` |
+| Build command | `python3 -m venv ../../.venv && ../../.venv/bin/pip install -r ../../requirements.txt && npm ci && npm run build` |
 | Deploy command | `npx wrangler@4.171.0 deploy` |
 | Build variables | `NODE_VERSION` = `24` (anything from 22.18 on), `PYTHON_VERSION` = `3.14` (3.12 or newer) |
 

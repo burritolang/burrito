@@ -1,0 +1,9 @@
+prices = [12, 5, 3, 9, 6]
+
+if any(prices) > 10:
+    println("Some items cost more than $10.")
+
+if all(prices) <= 15:
+    println("Every item costs $15 or less.")
+
+println(length("👨‍👩‍👧‍👦"))  // 1

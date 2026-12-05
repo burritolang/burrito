@@ -1,0 +1,9 @@
+# Response headers for Cloudflare Workers static assets (the file itself is configuration and is not served).
+# Cache policy: every file here has a stable, unversioned name, so none of them is marked immutable. Cloudflare's default for
+# static assets (Cache-Control: public, max-age=0, must-revalidate, plus an ETag) makes browsers revalidate on each visit, and a new
+# deployment is picked up at once. The rules below only add security headers.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'

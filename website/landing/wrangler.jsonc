@@ -1,0 +1,20 @@
+// Cloudflare Workers static assets: serves the landing page (public/) with no Worker code. Wrangler is not a dependency of this
+// project; run it with `npx wrangler@4.171.0 deploy` (see "Deploying" in README.md).
+// Only public/ is uploaded, so this file, the README, the example sources and the scripts are never served.
+// This is a separate Worker from the playground ("burrito-playground", play.burritolang.org); deploying one never touches the other.
+// The intended production domain is declared explicitly: the first `wrangler deploy` attaches burritolang.org to this Worker as a Custom
+// Domain (it creates the DNS record for that name), so back up the zone's DNS records first, see "Deploying" in README.md.
+// With a route declared, `workers_dev` defaults to false: there is no workers.dev address.
+{
+  "name": "burrito-landing",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    {
+      "pattern": "burritolang.org",
+      "custom_domain": true
+    }
+  ]
+}

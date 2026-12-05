@@ -141,7 +141,7 @@ export function buildNotices({root = site, runtimeDir} = {}) {
   const packages = bundledPackages(root)
   const parts = [
     "THIRD-PARTY NOTICES",
-    "Burrito Playground (the static website built from the website/ directory of the Burrito repository)",
+    "Burrito Playground (the static website built from the website/playground/ directory of the Burrito repository)",
     "",
     "This site redistributes third-party software. The licenses and notices that apply to it follow, in three groups:",
     "  A. JavaScript libraries bundled into the page.",

@@ -1,0 +1,3 @@
+Some items cost more than $10.
+Every item costs $15 or less.
+1

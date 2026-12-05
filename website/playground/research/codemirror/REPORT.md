@@ -208,7 +208,7 @@ Integration needs: no framework (vanilla JS or TypeScript are both fine); a bund
 
 ## 10. Where the experiments are and what was changed
 
-- Preserved in the Burrito project at `website/research/codemirror/experiment/` (sources only; see `README.md` to reproduce). Key files: `src/burrito-stream.js`, `src/burrito-indent.js`, `src/burrito.grammar`, `tools/conformance.mjs`, `tools/export_language_metadata.py`, `src/lab.js`.
+- Preserved in the Burrito project at `website/playground/research/codemirror/experiment/` (sources only; see `README.md` to reproduce). Key files: `src/burrito-stream.js`, `src/burrito-indent.js`, `src/burrito.grammar`, `tools/conformance.mjs`, `tools/export_language_metadata.py`, `src/lab.js`.
 - The Burrito project was **not modified**: it holds no new files and no `__pycache__`. The real lexer and registry were imported read-only with bytecode writing disabled. No Git, nothing published, no accounts.
 
 ## References

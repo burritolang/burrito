@@ -2,7 +2,7 @@
 
 Preserved artifacts of the 2026-12-04 investigation. `REPORT.md` has the findings and recommendations; `experiment/` holds the disposable experiment sources. This is research material, **not** the production website. Burrito itself is only ever read, never modified.
 
-Location: `website/research/codemirror/` inside the Burrito project (future website investigations also live under `website/research/`).
+Location: `website/playground/research/codemirror/` inside the Burrito project (future playground investigations also live under `website/playground/research/`).
 
 ## Layout
 
@@ -33,7 +33,7 @@ export BURRITO_ROOT=/path/to/Burrito          # the Burrito project directory
 export BURRITO_PYTHON=/path/to/python         # interpreter that can import Burrito (conformance only needs plain Python)
 ```
 
-Because this directory now lives inside the Burrito project, the root is four levels above `experiment/`, so from there `export BURRITO_ROOT=../../../..` also works. Nothing here is imported by Burrito: its `stdlib` registry scans only the `stdlib` package.
+Because this directory now lives inside the Burrito project, the root is five levels above `experiment/` (`codemirror`, `research`, `playground`, `website`, then the root), so from there `export BURRITO_ROOT=../../../../..` also works. Nothing here is imported by Burrito: its `stdlib` registry scans only the `stdlib` package.
 
 Everything runs read-only against Burrito (`python -B`, no bytecode written into it).
 

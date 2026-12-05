@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Burrito programming language</title>
+  <meta name="description" content="Burrito is an open-source programming language designed around intuitive syntax and predictable behaviour. Try it in the browser playground.">
+  <link rel="canonical" href="https://burritolang.org/">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17181b" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Burrito">
+  <meta property="og:title" content="Burrito programming language">
+  <meta property="og:description" content="An open-source programming language designed around intuitive syntax and predictable behaviour.">
+  <meta property="og:url" content="https://burritolang.org/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="./" aria-label="Burrito home">Burrito</a>
+    <nav aria-label="Main">
+      <ul class="nav-list">
+        <li><a href="https://play.burritolang.org">Playground</a></li>
+        <li><a href="https://github.com/burritolang/burrito">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="wrap">
+      <h1 id="title">Burrito</h1>
+      <p class="lead">A programming language designed around intuitive syntax and predictable behaviour.</p>
+      <p class="actions">
+        <a class="btn btn-primary" href="https://play.burritolang.org">Try Burrito</a>
+        <a class="btn btn-secondary" href="https://github.com/burritolang/burrito">View on GitHub</a>
+      </p>
+      <p class="status">Burrito is under active development, with its language design and implementation continuing to evolve.</p>
+    </div>
+  </section>
+
+  <section class="showcase" aria-labelledby="showcase-title">
+    <div class="wrap">
+      <h2 id="showcase-title">A short example</h2>
+      <figure class="code-figure" id="showcase">
+        <div class="code-head">
+          <figcaption>Burrito</figcaption>
+        </div>
+        <pre class="code" tabindex="0" aria-label="Burrito example code" translate="no"><code id="showcase-code"><span class="v">prices</span> <span class="o">=</span> <span class="o">[</span><span class="n">12</span><span class="o">,</span> <span class="n">5</span><span class="o">,</span> <span class="n">3</span><span class="o">,</span> <span class="n">9</span><span class="o">,</span> <span class="n">6</span><span class="o">]</span>
+
+<span class="k">if</span> <span class="f">any</span><span class="o">(</span><span class="v">prices</span><span class="o">)</span> <span class="o">&gt;</span> <span class="n">10</span><span class="o">:</span>
+    <span class="f">println</span><span class="o">(</span><span class="s">"Some items cost more than $10."</span><span class="o">)</span>
+
+<span class="k">if</span> <span class="f">all</span><span class="o">(</span><span class="v">prices</span><span class="o">)</span> <span class="o">&lt;=</span> <span class="n">15</span><span class="o">:</span>
+    <span class="f">println</span><span class="o">(</span><span class="s">"Every item costs $15 or less."</span><span class="o">)</span>
+
+<span class="f">println</span><span class="o">(</span><span class="f">length</span><span class="o">(</span><span class="s">"👨‍👩‍👧‍👦"</span><span class="o">))</span>  <span class="c">// 1</span></code></pre>
+      </figure>
+      <figure class="code-figure output-figure">
+        <div class="code-head">
+          <figcaption>Output</figcaption>
+        </div>
+        <pre class="code output" tabindex="0" aria-label="Output of the example" translate="no"><code id="showcase-output">Some items cost more than $10.
+Every item costs $15 or less.
+1</code></pre>
+      </figure>
+    </div>
+  </section>
+
+  <section class="traits" aria-labelledby="traits-title">
+    <div class="wrap">
+      <h2 id="traits-title">Design characteristics</h2>
+      <ul class="trait-list">
+        <li>
+          <h3>Intuitive syntax</h3>
+          <p>Express programming intent through readable, indentation-based syntax and straightforward language constructs.</p>
+        </li>
+        <li>
+          <h3>Quantified comparisons</h3>
+          <p>Express conditions across collections naturally using <code>any()</code> and <code>all()</code> directly in comparisons.</p>
+        </li>
+        <li>
+          <h3>Unicode-aware text</h3>
+          <p>Work with grapheme clusters in supported text operations, treating complex emoji as single characters.</p>
+        </li>
+        <li>
+          <h3>Open-source implementation</h3>
+          <p>Explore, contribute to and build upon Burrito’s language implementation under the MIT License.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot">
+    <p>Copyright © 2026 Zhongxin Li</p>
+    <nav aria-label="Footer">
+      <ul class="nav-list">
+        <li><a href="https://github.com/burritolang/burrito/blob/main/LICENSE">MIT License</a></li>
+        <li><a href="https://github.com/burritolang/burrito">GitHub</a></li>
+        <li><a href="mailto:contact@burritolang.org">contact@burritolang.org</a></li>
+      </ul>
+    </nav>
+  </div>
+</footer>
+<script src="./script.js" defer></script>
+</body>
+</html>
